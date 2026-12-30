@@ -125,6 +125,19 @@ go(0);
 $$('[data-service]').forEach(a => a.addEventListener('click', () => $('select[name=service]').value = a.dataset.service));
 
 /* ---------- galeria: przechylanie 3D i powiększanie ---------- */
+const albums = window.REALIZACJE || [], gallery = $('.gallery');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const src = (a, z, small) => `assets/realizacje/${a.id}/${z.plik}${small ? '-s' : ''}.webp`;
+const howMany = n => n + (n === 1 ? ' zdjęcie' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? ' zdjęcia' : ' zdjęć');
+albums.forEach(a => {
+  const t = el('button', 'tile ' + (a.uklad || '')), img = el('img'), label = el('span');
+  t.type = 'button';
+  img.loading = 'lazy'; img.alt = ''; img.src = src(a, a.zdjecia[(a.okladka || 1) - 1], a.uklad !== 'wide');
+  label.append(el('small', '', a.kategoria), a.tytul);
+  t.append(img, el('b', 'count', howMany(a.zdjecia.length)), label);
+  gallery.append(t);
+  io.observe(t);
+});
 const tiles = $$('.tile'), box = $('.lightbox'), big = $('figure img', box), cap = $('figcaption', box);
 tiles.forEach(t => {
   t.addEventListener('pointermove', e => {
@@ -137,13 +150,37 @@ tiles.forEach(t => {
   });
   t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); });
 });
-let shown = 0;
+const album = $('.album'), shots = $('.shots', album);
+let job = albums[0], shown = 0;
+function openAlbum(i, from) {
+  job = albums[i];
+  $('.tag', album).textContent = job.kategoria;
+  $('h2', album).textContent = job.tytul;
+  $('.lead', album).textContent = job.opis;
+  shots.replaceChildren(...job.zdjecia.map((z, n) => {
+    const b = el('button', 'shot'), img = el('img');
+    b.type = 'button';
+    b.style.setProperty('--r', z.proporcje || .75);
+    b.style.setProperty('--i', n);
+    img.src = src(job, z, true); img.alt = z.opis;
+    b.append(img);
+    if (z.przed) b.append(el('b', 'count', 'Przed'));
+    b.addEventListener('click', () => show(n, b.getBoundingClientRect()));
+    return b;
+  }));
+  album.showModal();
+  album.scrollTop = 0;
+  if (!calm) album.animate(
+    [{ clipPath: `circle(0px at ${from.left + from.width / 2}px ${from.top + from.height / 2}px)` }, { clipPath: `circle(150% at ${from.left + from.width / 2}px ${from.top + from.height / 2}px)` }],
+    { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
+}
 function show(i, from) {
-  shown = (i + tiles.length) % tiles.length;
-  const img = $('img', tiles[shown]);
-  big.src = img.dataset.full;
-  big.alt = img.alt;
-  cap.textContent = $('span', tiles[shown]).lastChild.textContent;
+  const list = job.zdjecia;
+  shown = (i + list.length) % list.length;
+  const z = list[shown];
+  big.src = src(job, z);
+  big.alt = z.opis;
+  cap.textContent = `${z.przed ? 'Przed: ' : ''}${z.opis} (${shown + 1} / ${list.length})`;
   if (!box.open) box.showModal();
   if (calm) return;
   big.decode().catch(() => {}).then(() => {
@@ -155,7 +192,8 @@ function show(i, from) {
       { duration: from ? 550 : 350, easing: 'cubic-bezier(.22,1,.36,1)' });
   });
 }
-tiles.forEach((t, i) => t.addEventListener('click', () => show(i, t.getBoundingClientRect())));
+tiles.forEach((t, i) => t.addEventListener('click', () => openAlbum(i, t.getBoundingClientRect())));
+$('.close', album).addEventListener('click', () => album.close());
 $('.close', box).addEventListener('click', () => box.close());
 $('.prev', box).addEventListener('click', () => show(shown - 1));
 $('.next', box).addEventListener('click', () => show(shown + 1));

@@ -133,18 +133,10 @@
     <header class="head reveal">
       <p class="tag">Z naszych budów</p>
       <h2>Realizacje</h2>
-      <p><span class="mouse">Najedź, żeby unieść zdjęcie. Kliknij, żeby je powiększyć.</span><span class="touch">Dotknij zdjęcia, żeby je powiększyć.</span></p>
+      <p><span class="mouse">Kliknij realizację, żeby zobaczyć wszystkie zdjęcia.</span><span class="touch">Dotknij realizacji, żeby zobaczyć wszystkie zdjęcia.</span></p>
     </header>
-    <div class="gallery">
-      <button class="tile tall"><img src="assets/img/podlogowka-pokoj-s.webp" data-full="assets/img/podlogowka-pokoj.webp" alt="Ogrzewanie podłogowe w pokoju przed wylewką" loading="lazy"><span><small>Podłogówka</small>Pokój przed wylewką</span></button>
-      <button class="tile"><img src="assets/img/bufor-pompy-s.webp" data-full="assets/img/bufor-pompy.webp" alt="Pompy obiegowe i siłownik mieszacza przy buforze ciepła" loading="lazy"><span><small>Kotłownia</small>Pompy przy buforze</span></button>
-      <button class="tile"><img src="assets/img/kociol-gazowy-instalacja-s.webp" data-full="assets/img/kociol-gazowy-instalacja.webp" alt="Kocioł gazowy De Dietrich z podłączoną instalacją" loading="lazy"><span><small>Kocioł gazowy</small>De Dietrich</span></button>
-      <button class="tile tall"><img src="assets/img/bufor-drewmet-s.webp" data-full="assets/img/bufor-drewmet.webp" alt="Bufor ciepła Drewmet z pompą obiegową i zaworem mieszającym" loading="lazy"><span><small>Kotłownia</small>Bufor ciepła Drewmet</span></button>
-      <button class="tile wide"><img src="assets/img/bufor-zasobnik-s.webp" data-full="assets/img/bufor-zasobnik.webp" alt="Bufor ciepła i zasobnik ciepłej wody połączone rurami w otulinach" loading="lazy"><span><small>Kotłownia</small>Bufor i zasobnik c.w.u.</span></button>
-      <button class="tile"><img src="assets/img/kociol-defro-s.webp" data-full="assets/img/kociol-defro.webp" alt="Kocioł zgazowujący drewno Defro" loading="lazy"><span><small>Kocioł na drewno</small>Defro</span></button>
-      <button class="tile"><img src="assets/img/kociol-na-drewno-s.webp" data-full="assets/img/kociol-na-drewno.webp" alt="Kocioł zgazowujący drewno Blaze Harmony" loading="lazy"><span><small>Kocioł na drewno</small>Blaze Harmony</span></button>
-      <button class="tile wide"><img src="assets/img/kociol-rurociagi-s.webp" data-full="assets/img/kociol-rurociagi.webp" alt="Kocioł na drewno podłączony do rur w otulinach" loading="lazy"><span><small>Instalacja c.o.</small>Rury w otulinach przy kotle</span></button>
-    </div>
+    <div class="gallery"></div>
+    <noscript><p>Zdjęcia realizacji znajdziesz na naszym profilu na Facebooku.</p></noscript>
   </section>
 
   </div>
@@ -207,6 +199,10 @@
   <p class="copy">© <span data-year></span> HydroDuo</p>
 </footer>
 
+<dialog class="album" aria-labelledby="album-tytul">
+  <header><div><p class="tag"></p><h2 id="album-tytul"></h2><p class="lead"></p></div><button type="button" class="close" aria-label="Zamknij realizację">×</button></header>
+  <div class="shots"></div>
+</dialog>
 <dialog class="lightbox" aria-label="Powiększone zdjęcie">
   <button type="button" class="close" aria-label="Zamknij">×</button>
   <button type="button" class="arrow prev" aria-label="Poprzednie zdjęcie">←</button>
@@ -215,6 +211,7 @@
 </dialog>
 
 <script src="js/config.js"></script>
+<script src="js/realizacje.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
