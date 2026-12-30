@@ -171,6 +171,8 @@ async function openAlbum(i) {
   $('.tag', album).textContent = job.kategoria;
   $('h3', album).textContent = job.tytul;
   $('.about', album).textContent = job.opis;
+  $('.scope', album).hidden = !job.zakres;
+  $('.scope ul', album).replaceChildren(...(job.zakres || []).map(z => el('li', '', z)));
   shots.replaceChildren(...job.zdjecia.map((z, n) => {
     const b = el('button', 'shot'), img = el('img');
     b.type = 'button';

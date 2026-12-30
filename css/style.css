@@ -133,6 +133,10 @@ html:has(dialog[open]){overflow:hidden}
 .album header .back{margin-bottom:22px}
 .album>.back{display:block;margin:28px auto 0}
 .opened .head p:last-child{display:none}
+.scope{margin-top:32px}.album .scope h4{color:var(--ink);font-size:1.15rem;margin-bottom:14px}
+.scope ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 32px}
+.scope li{position:relative;padding-left:30px;line-height:1.5}
+.scope li::before{content:"";position:absolute;left:4px;top:.3em;width:7px;height:13px;border:solid var(--gold2);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 .shots{--h:300px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .shot{position:relative;flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--h)*1.5);height:var(--h);padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--card);transition:box-shadow .4s,transform .4s var(--ease);animation:shot .6s calc(var(--i)*70ms + .15s) var(--ease) backwards}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
