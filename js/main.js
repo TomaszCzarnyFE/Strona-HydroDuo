@@ -1,6 +1,7 @@
 (() => {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const mouse = matchMedia('(hover: hover)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- dane firmy ---------- */
@@ -103,7 +104,7 @@ const stacks = $$('.stack').map(st => {
 });
 if (!calm) setInterval(() => {
   const { st, next } = stacks[current];
-  if (!document.hidden && !st.matches(':hover')) next();
+  if (!document.hidden && !(mouse && st.matches(':hover'))) next();
 }, 3200);
 tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
 $$('.slider-nav .arrow').forEach(b => b.addEventListener('click', () => go(current + +b.dataset.dir)));
