@@ -184,6 +184,7 @@ form.addEventListener('submit', async e => {
     if (send.disabled) return;
     send.disabled = true;                               // bez podwójnego wysłania
     status.textContent = 'Wysyłanie…';
+    const slow = setTimeout(() => status.textContent = 'Wysyłanie trwa dłużej niż zwykle, nie zamykaj strony…', 6000);
     const data = {
       'Imię i nazwisko': d.get('name'), Telefon: d.get('phone'), 'Usługa': d.get('service'), 'Wiadomość': d.get('message'),
       _subject: `Zapytanie ze strony: ${d.get('service')} – ${d.get('name')}`, _template: 'table'
@@ -191,19 +192,27 @@ form.addEventListener('submit', async e => {
     if (d.get('email')) data.email = d.get('email');    // adres do odpowiedzi
     try {
       const res = await fetch(F.formularzUrl, {
-        method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(20000),
+        method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(45000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
       });
       const out = await res.json();
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-      form.reset();
-      status.textContent = 'Dziękujemy! Wiadomość wysłana, odezwiemy się.';
-    } catch {
+      const sent = $('.sent');
+      $('[data-imie]', sent).textContent = ', ' + d.get('name').trim().split(/\s+/)[0];
+      form.remove();                                    // formularz znika, zostaje potwierdzenie
+      sent.hidden = false;
+      $('h3', sent).focus({ preventScroll: true });
+      sent.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    } catch (err) {
       const a = document.createElement('a');
       a.href = mail;
       a.textContent = 'wyślij ją ze swojej poczty';
-      status.replaceChildren('Nie udało się wysłać wiadomości. Zadzwoń do nas albo ', a, '.');
+      clearTimeout(slow);
+      status.replaceChildren(err.name === 'TimeoutError'
+        ? 'Serwer nie potwierdził wysłania. Dla pewności zadzwoń do nas albo '
+        : 'Nie udało się wysłać wiadomości. Zadzwoń do nas albo ', a, '.');
     } finally {
+      clearTimeout(slow);
       send.disabled = false;
     }
   } else {
