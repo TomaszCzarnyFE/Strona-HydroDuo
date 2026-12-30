@@ -262,16 +262,21 @@ form.addEventListener('submit', async e => {
   const body = `Imię i nazwisko: ${d.get('name')}\nTelefon: ${d.get('phone')}\nE-mail: ${d.get('email')}\nUsługa: ${d.get('service')}\n\n${d.get('message')}`;
   const mail = `mailto:${F.email}?subject=${encodeURIComponent('Zapytanie: ' + d.get('service'))}&body=${encodeURIComponent(body)}`;
   if (F.formularzUrl) {
-    const send = $('button[type=submit]', form);
-    if (send.disabled) return;
-    send.disabled = true;                               // bez podwójnego wysłania
-    status.textContent = 'Wysyłanie…';
-    const slow = setTimeout(() => status.textContent = 'Wysyłanie trwa dłużej niż zwykle, nie zamykaj strony…', 6000);
+    status.textContent = '';
     const data = {
       'Imię i nazwisko': d.get('name'), Telefon: d.get('phone'), 'Usługa': d.get('service'), 'Wiadomość': d.get('message'),
       _subject: `Zapytanie ze strony: ${d.get('service')} – ${d.get('name')}`, _template: 'table'
     };
     if (d.get('email')) data.email = d.get('email');    // adres do odpowiedzi
+    // podziękowanie od razu, wysyłka w tle; gdy się nie uda, formularz wraca z wpisaną treścią
+    const sent = $('.sent'), stay = ev => ev.preventDefault();
+    const go = n => n.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    $('[data-imie]', sent).textContent = ', ' + d.get('name').trim().split(/\s+/)[0];
+    form.hidden = true;
+    sent.hidden = false;
+    $('h3', sent).focus({ preventScroll: true });
+    go(sent);
+    addEventListener('beforeunload', stay);             // ostrzeż, jeśli ktoś zamyka stronę przed końcem wysyłki
     try {
       const res = await fetch(F.formularzUrl, {
         method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(45000),
@@ -279,23 +284,19 @@ form.addEventListener('submit', async e => {
       });
       const out = await res.json();
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-      const sent = $('.sent');
-      $('[data-imie]', sent).textContent = ', ' + d.get('name').trim().split(/\s+/)[0];
-      form.remove();                                    // formularz znika, zostaje potwierdzenie
-      sent.hidden = false;
-      $('h3', sent).focus({ preventScroll: true });
-      sent.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      form.remove();
     } catch (err) {
-      const a = document.createElement('a');
+      const a = el('a', '', 'wyślij ją ze swojej poczty');
       a.href = mail;
-      a.textContent = 'wyślij ją ze swojej poczty';
-      clearTimeout(slow);
+      sent.hidden = true;
+      form.hidden = false;
       status.replaceChildren(err.name === 'TimeoutError'
         ? 'Serwer nie potwierdził wysłania. Dla pewności zadzwoń do nas albo '
-        : 'Nie udało się wysłać wiadomości. Zadzwoń do nas albo ', a, '.');
+        : 'Jednak nie udało się wysłać wiadomości. Spróbuj jeszcze raz, zadzwoń do nas albo ', a, '.');
+      $('button[type=submit]', form).focus({ preventScroll: true });
+      go(status);
     } finally {
-      clearTimeout(slow);
-      send.disabled = false;
+      removeEventListener('beforeunload', stay);
     }
   } else {
     location.href = mail;
