@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="układ ślimakowy">
+<rect width="640" height="800" fill="#0c1c3a"/><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d3560"/></pattern></defs><rect width="640" height="800" fill="url(#g)"/>
+<path d="M90 690 V90 H550 V660 H170 V170 H470 V580 H250 V250 H390 V500 H330 V330" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke="#ef6a5a"/><path d="M130 690 V130 H510 V620 H210 V210 H430 V540 H290 V290" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke="#4d9bff"/>
+<text x="320" y="752" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#9db4da">Ilustracja: układ ślimakowy</text></svg>

@@ -1,1 +1,10 @@
-# Strona-HydroDuo
+# Strona HydroDuo
+
+Statyczna strona (HTML, CSS, JS) bez budowania. Otwórz `index.html` albo uruchom `python3 -m http.server` i wejdź na http://localhost:8000.
+
+## Co uzupełnić przed publikacją
+- `js/config.js` – adres odbiorcy formularza (`formularzUrl`). Telefony, e-mail i obszar są w `index.html`.
+- Zdjęcia ogrzewania podłogowego – zamiast ilustracji `assets/img/podlogowka-*.svg` (podmień ścieżki w `index.html`).
+- Przed publikacją dodaj informację o przetwarzaniu danych (RODO) z pełnymi danymi firmy.
+
+Kolory i dane są z wizytówki. Emblemat (`assets/img/emblemat*.svg`) został odrysowany z wizytówki – jeśli masz oryginalny plik logo, podmień go. Fonty Cinzel i Montserrat (licencja OFL) są w `assets/fonts`.
