@@ -136,6 +136,14 @@
       <p><span class="mouse">Kliknij realizację, żeby zobaczyć wszystkie zdjęcia.</span><span class="touch">Dotknij realizacji, żeby zobaczyć wszystkie zdjęcia.</span></p>
     </header>
     <div class="gallery"></div>
+    <div class="album" role="region" aria-labelledby="album-tytul" hidden>
+      <header>
+        <button type="button" class="back">← Wszystkie realizacje</button>
+        <p class="tag"></p><h3 id="album-tytul" tabindex="-1"></h3><p class="about"></p>
+      </header>
+      <div class="shots"></div>
+      <button type="button" class="back">← Wszystkie realizacje</button>
+    </div>
     <noscript><p>Zdjęcia realizacji znajdziesz na naszym profilu na Facebooku.</p></noscript>
   </section>
 
@@ -199,10 +207,6 @@
   <p class="copy">© <span data-year></span> HydroDuo</p>
 </footer>
 
-<dialog class="album" aria-labelledby="album-tytul">
-  <header><div><p class="tag"></p><h2 id="album-tytul"></h2><p class="lead"></p></div><button type="button" class="close" aria-label="Zamknij realizację">×</button></header>
-  <div class="shots"></div>
-</dialog>
 <dialog class="lightbox" aria-label="Powiększone zdjęcie">
   <button type="button" class="close" aria-label="Zamknij">×</button>
   <button type="button" class="arrow prev" aria-label="Poprzednie zdjęcie">←</button>

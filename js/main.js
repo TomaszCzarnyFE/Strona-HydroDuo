@@ -150,13 +150,27 @@ tiles.forEach(t => {
   });
   t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); });
 });
-const album = $('.album'), shots = $('.shots', album);
-let job = albums[0], shown = 0;
-function openAlbum(i, from) {
+const album = $('.album'), shots = $('.shots', album), works = $('#realizacje');
+let job = albums[0], shown = 0, busy = false;
+const center = r => [r.left + r.width / 2, r.top + r.height / 2];
+// rozpuszczanie: element rozmywa się i znika jak kropla w wodzie
+const dissolve = (e, delay = 0) => e.animate(
+  [{ opacity: 1, filter: 'blur(0)', transform: 'none' }, { opacity: 0, filter: 'blur(18px)', transform: 'scale(1.08)' }],
+  { duration: 550, delay, easing: 'ease-in', fill: 'both' });
+function swap(open) {
+  gallery.hidden = open;
+  album.hidden = !open;
+  works.classList.toggle('opened', open);
+  const top = (open ? album : works).getBoundingClientRect().top, bar = $('.bar').getBoundingClientRect().bottom;
+  if (top < bar || top > innerHeight * .4) scrollBy({ top: top - bar - 20, behavior: 'instant' });
+}
+async function openAlbum(i) {
+  if (busy) return;
+  busy = true;
   job = albums[i];
   $('.tag', album).textContent = job.kategoria;
-  $('h2', album).textContent = job.tytul;
-  $('.lead', album).textContent = job.opis;
+  $('h3', album).textContent = job.tytul;
+  $('.about', album).textContent = job.opis;
   shots.replaceChildren(...job.zdjecia.map((z, n) => {
     const b = el('button', 'shot'), img = el('img');
     b.type = 'button';
@@ -168,12 +182,41 @@ function openAlbum(i, from) {
     b.addEventListener('click', () => show(n, b.getBoundingClientRect()));
     return b;
   }));
-  album.showModal();
-  album.scrollTop = 0;
-  if (!calm) album.animate(
-    [{ clipPath: `circle(0px at ${from.left + from.width / 2}px ${from.top + from.height / 2}px)` }, { clipPath: `circle(150% at ${from.left + from.width / 2}px ${from.top + from.height / 2}px)` }],
-    { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
+  const cover = shots.children[(job.okladka || 1) - 1];
+  let gone = [];
+  if (!calm) {
+    gone = tiles.filter(t => t !== tiles[i]).map((t, n) => dissolve(t, n * 90));
+    await Promise.all(gone.map(g => g.finished));
+  }
+  const from = tiles[i].getBoundingClientRect();
+  swap(true);
+  gone.forEach(g => g.cancel());
+  if (!calm) {
+    // kliknięte zdjęcie płynie na swoje miejsce w galerii
+    cover.style.animation = 'none';
+    cover.style.zIndex = 2;
+    const to = cover.getBoundingClientRect(), [fx, fy] = center(from), [tx, ty] = center(to);
+    cover.animate([{ transform: `translate(${fx - tx}px, ${fy - ty}px) scale(${Math.max(from.width / to.width, from.height / to.height)})` }, { transform: 'none' }],
+      { duration: 800, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(() => { cover.style.zIndex = ''; });
+  }
+  $('h3', album).focus({ preventScroll: true });
+  busy = false;
 }
+async function closeAlbum() {
+  if (busy || album.hidden) return;
+  busy = true;
+  const gone = calm ? null : dissolve(album);
+  if (gone) await gone.finished;
+  swap(false);
+  if (gone) gone.cancel();
+  if (!calm) tiles.forEach((t, n) => t.animate(
+    [{ opacity: 0, filter: 'blur(18px)' }, { opacity: 1, filter: 'blur(0)' }],
+    { duration: 650, delay: n * 80, easing: 'ease-out', fill: 'backwards' }));
+  tiles[albums.indexOf(job)].focus({ preventScroll: true, focusVisible: false });
+  busy = false;
+}
+$$('.back', album).forEach(b => b.addEventListener('click', closeAlbum));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.open) closeAlbum(); });
 function show(i, from) {
   const list = job.zdjecia;
   shown = (i + list.length) % list.length;
@@ -192,8 +235,7 @@ function show(i, from) {
       { duration: from ? 550 : 350, easing: 'cubic-bezier(.22,1,.36,1)' });
   });
 }
-tiles.forEach((t, i) => t.addEventListener('click', () => openAlbum(i, t.getBoundingClientRect())));
-$('.close', album).addEventListener('click', () => album.close());
+tiles.forEach((t, i) => t.addEventListener('click', () => openAlbum(i)));
 $('.close', box).addEventListener('click', () => box.close());
 $('.prev', box).addEventListener('click', () => show(shown - 1));
 $('.next', box).addEventListener('click', () => show(shown + 1));

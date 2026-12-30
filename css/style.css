@@ -124,18 +124,21 @@ section{width:min(1180px,100% - 32px);margin:auto;padding:clamp(72px,10vw,130px)
 
 html:has(dialog[open]){overflow:hidden}
 .count{position:absolute;top:14px;right:14px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(11,20,37,.82);color:var(--gold);font-size:.8rem;font-weight:700}
-.album{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0 max(20px,(100% - 1180px)/2) 48px;background:var(--bg);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
-.album header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 0 18px;margin-bottom:6px;background:linear-gradient(var(--bg) 82%,transparent)}
-.album h2{overflow-wrap:anywhere}
-.album .lead{margin:8px 0 0;max-width:62ch}
-.album .close{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.8rem;line-height:1}
+[hidden]{display:none!important}
+.album header{margin-bottom:24px}
+.album h3{font-size:clamp(1.6rem,3.4vw,2.4rem);overflow-wrap:anywhere;outline:0}
+.album .about{color:#56607a;margin-top:8px;max-width:64ch}
+.back{border:1px solid var(--gold2);background:none;color:var(--ink);border-radius:99px;padding:12px 22px;font-weight:700;min-height:46px;transition:background .3s,color .3s}
+.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.album header .back{margin-bottom:22px}
+.album>.back{display:block;margin:28px auto 0}
+.opened .head p:last-child{display:none}
 .shots{--h:300px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .shot{position:relative;flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--h)*1.5);height:var(--h);padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--card);transition:box-shadow .4s,transform .4s var(--ease);animation:shot .6s calc(var(--i)*70ms + .15s) var(--ease) backwards}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .shot:focus-visible{outline:0;box-shadow:0 0 0 3px var(--gold)}
-@media (hover:hover){.shot:hover{transform:translateY(-6px);box-shadow:0 24px 40px -18px #000,0 0 0 2px var(--gold)}.shot:hover img{transform:scale(1.07)}}
-@media (max-width:700px){.shots{--h:210px;gap:10px}.album header{padding-top:16px}.album .lead{font-size:.95rem}.count{top:10px;right:10px;font-size:.72rem;padding:4px 10px}}
-@media (max-width:700px),(max-height:500px){.album header{position:static;z-index:auto}.album .close{position:fixed;z-index:3;top:12px;right:12px;background:rgba(11,20,37,.9)}.album header>div{padding-right:60px}}
+@media (hover:hover){.shot:hover{transform:translateY(-6px);box-shadow:0 24px 40px -18px #000,0 0 0 2px var(--gold)}.shot:hover img{transform:scale(1.07)}.back:hover{background:var(--ink);color:var(--cream)}}
+@media (max-width:700px){.shots{--h:210px;gap:10px}.count{top:10px;right:10px;font-size:.72rem;padding:4px 10px}}
 @media (prefers-reduced-motion:reduce){.shot{animation:none}}
 @keyframes shot{from{opacity:0;transform:translateY(30px)}}
 .lightbox{touch-action:pinch-zoom;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:var(--text);padding:16px;overflow:hidden}
