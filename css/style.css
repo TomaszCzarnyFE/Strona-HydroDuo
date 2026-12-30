@@ -28,8 +28,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar{position:fixed;inset:12px 0 auto;z-index:20;width:min(1180px,100% - 24px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(11,20,37,.78);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s,background .3s}
 .bar.scrolled{background:rgba(11,20,37,.93);box-shadow:0 14px 40px -18px #000}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 1.35rem Cinzel,Georgia,serif}
-.brand img{width:46px;height:46px}
-.brand span{font-variant:small-caps;letter-spacing:.04em;color:var(--gold)}
+.brand img{width:44px;height:44px}
+.brand .word{width:auto;height:18px}
+.brand-full{display:block;max-width:340px;margin-left:-14px}
+.brand-full img{width:100%;height:auto}
 .menu{position:relative;display:flex}
 .menu a{position:relative;z-index:1;padding:10px 20px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--muted);transition:color .3s}
 .menu a:hover{color:var(--text)}
@@ -56,7 +58,8 @@ section{width:min(1180px,100% - 32px);margin:auto;padding:clamp(72px,10vw,130px)
 .js .reveal.in{opacity:1;translate:0 0}
 
 .hero{min-height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:48px;padding-top:110px}
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;text-transform:uppercase;letter-spacing:.02em;width:max-content;max-width:100%;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{width:100%;max-width:560px}
+.hero h1 img{width:100%;height:auto}
 .tagline{font:600 clamp(.95rem,1.8vw,1.2rem) Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
 .tagline i{font-style:normal;font-size:.6em;color:var(--gold);margin-inline:6px;vertical-align:middle}
 .lead{margin:22px 0 30px;font-size:1.1rem;color:var(--muted);max-width:52ch}
@@ -162,7 +165,7 @@ footer{margin-top:110px;background:var(--bg2);border-top:2px solid var(--gold2);
 }
 
 /* kremowy pas z galerią – jak rewers wizytówki */
-.light{margin-top:clamp(72px,10vw,130px);padding-bottom:clamp(64px,8vw,100px);background:var(--cream) url(../assets/img/emblemat.svg) no-repeat right -120px top -60px/460px;color:var(--ink);position:relative;isolation:isolate}
+.light{margin-top:clamp(72px,10vw,130px);padding-bottom:clamp(64px,8vw,100px);background:var(--cream) url(../assets/img/emblemat-jasny.svg) no-repeat right -120px top -60px/460px;color:var(--ink);position:relative;isolation:isolate}
 .light::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(243,238,226,.9)}
 .light .head p:last-child:not(.tag){color:#56607a}
 .light .tag{color:var(--gold2)}
@@ -171,5 +174,6 @@ footer{margin-top:110px;background:var(--bg2);border-top:2px solid var(--gold2);
 .people small{font:700 .8rem Cinzel,Georgia,serif;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
 .people a,.foot a{text-decoration:none}.people a:hover,.foot a:hover{color:var(--gold-light)}
 .slider-nav .arrow:hover{color:#fff}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:12px;padding-top:130px}.tagline{margin-inline:auto}.hero h1{margin-inline:auto}.hero-art{width:min(340px,82%);margin:auto}}
-@media (max-width:640px){.brand img{width:36px;height:36px}.hero{padding-top:140px}.hero-art{width:min(260px,72%)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:12px;padding-top:130px}.tagline{margin-inline:auto}.hero h1{width:100%;max-width:560px}
+.hero h1 img{width:100%;height:auto}
+@media (max-width:640px){.brand img{width:34px;height:34px}.brand .word{height:15px}.hero{padding-top:140px}.hero-art{width:min(260px,72%)}}
