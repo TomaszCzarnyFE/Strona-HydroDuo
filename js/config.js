@@ -1,7 +1,8 @@
 // Ustawienia formularza. Dane kontaktowe widoczne na stronie są w index.html.
 window.FIRMA = {
   email: "kontakt.hydroduo@gmail.com",
-  // Adres usługi przyjmującej formularz (np. Formspree / Web3Forms).
+  // FormSubmit przekazuje wiadomości z formularza na ten adres e-mail.
+  // Pierwsza wiadomość wymaga jednorazowej aktywacji linkiem, który przyjdzie na skrzynkę.
   // Pusty = formularz otwiera program pocztowy klienta z gotową wiadomością.
-  formularzUrl: ""
+  formularzUrl: "https://formsubmit.co/ajax/kontakt.hydroduo@gmail.com"
 };

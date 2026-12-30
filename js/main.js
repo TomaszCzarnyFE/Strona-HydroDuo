@@ -177,19 +177,37 @@ form.addEventListener('submit', async e => {
   if (bad.length) { status.textContent = 'Uzupełnij zaznaczone pola i zgodę na kontakt.'; bad[0].focus(); return; }
   const d = new FormData(form);
   d.delete('website');
+  const body = `Imię i nazwisko: ${d.get('name')}\nTelefon: ${d.get('phone')}\nE-mail: ${d.get('email')}\nUsługa: ${d.get('service')}\n\n${d.get('message')}`;
+  const mail = `mailto:${F.email}?subject=${encodeURIComponent('Zapytanie: ' + d.get('service'))}&body=${encodeURIComponent(body)}`;
   if (F.formularzUrl) {
+    const send = $('button[type=submit]', form);
+    if (send.disabled) return;
+    send.disabled = true;                               // bez podwójnego wysłania
     status.textContent = 'Wysyłanie…';
+    const data = {
+      'Imię i nazwisko': d.get('name'), Telefon: d.get('phone'), 'Usługa': d.get('service'), 'Wiadomość': d.get('message'),
+      _subject: `Zapytanie ze strony: ${d.get('service')} – ${d.get('name')}`, _template: 'table'
+    };
+    if (d.get('email')) data.email = d.get('email');    // adres do odpowiedzi
     try {
-      const res = await fetch(F.formularzUrl, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(F.formularzUrl, {
+        method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(20000),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
+      });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
       form.reset();
       status.textContent = 'Dziękujemy! Wiadomość wysłana, odezwiemy się.';
     } catch {
-      status.textContent = 'Nie udało się wysłać. Zadzwoń do nas lub spróbuj za chwilę.';
+      const a = document.createElement('a');
+      a.href = mail;
+      a.textContent = 'wyślij ją ze swojej poczty';
+      status.replaceChildren('Nie udało się wysłać wiadomości. Zadzwoń do nas albo ', a, '.');
+    } finally {
+      send.disabled = false;
     }
   } else {
-    const body = `Imię i nazwisko: ${d.get('name')}\nTelefon: ${d.get('phone')}\nE-mail: ${d.get('email')}\nUsługa: ${d.get('service')}\n\n${d.get('message')}`;
-    location.href = `mailto:${F.email}?subject=${encodeURIComponent('Zapytanie: ' + d.get('service'))}&body=${encodeURIComponent(body)}`;
+    location.href = mail;
     status.textContent = 'Otwieramy Twój program pocztowy – wyślij wiadomość, żeby do nas dotarła.';
   }
 });
