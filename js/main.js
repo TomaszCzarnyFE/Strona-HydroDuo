@@ -264,8 +264,7 @@ form.addEventListener('submit', async e => {
   if (F.formularzUrl) {
     status.textContent = '';
     const data = {
-      'Imię i nazwisko': d.get('name'), Telefon: d.get('phone'), 'Usługa': d.get('service'), 'Wiadomość': d.get('message'),
-      _subject: `Zapytanie ze strony: ${d.get('service')} – ${d.get('name')}`, _template: 'table'
+      'Imię i nazwisko': d.get('name'), Telefon: d.get('phone'), 'Usługa': d.get('service'), 'Wiadomość': d.get('message')
     };
     if (d.get('email')) data.email = d.get('email');    // adres do odpowiedzi
     // podziękowanie od razu, wysyłka w tle; gdy się nie uda, formularz wraca z wpisaną treścią
@@ -278,12 +277,17 @@ form.addEventListener('submit', async e => {
     go(sent);
     addEventListener('beforeunload', stay);             // ostrzeż, jeśli ktoś zamyka stronę przed końcem wysyłki
     try {
-      const res = await fetch(F.formularzUrl, {
-        method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(45000),
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
-      });
-      const out = await res.json();
-      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+      const post = async (url, extra, limit) => {
+        const res = await fetch(url, {
+          method: 'POST', body: JSON.stringify({ ...data, ...extra }), signal: AbortSignal.timeout(limit),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
+        });
+        const out = await res.json();
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+      };
+      const temat = `Zapytanie ze strony: ${d.get('service')} – ${d.get('name')}`;
+      await post(F.formularzUrl, { access_key: F.formularzKlucz, from_name: 'Strona HydroDuo', subject: temat }, 15000)
+        .catch(err => { if (!F.formularzZapas) throw err; return post(F.formularzZapas, { _subject: temat, _template: 'table' }, 45000); });
       form.remove();
     } catch (err) {
       const a = el('a', '', 'wyślij ją ze swojej poczty');

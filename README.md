@@ -3,7 +3,7 @@
 Statyczna strona (HTML, CSS, JS) bez budowania. Otwórz `index.html` albo uruchom `python3 -m http.server` i wejdź na http://localhost:8000.
 
 ## Co uzupełnić przed publikacją
-- Formularz wysyła wiadomości przez FormSubmit (`formularzUrl` w `js/config.js`). Po publikacji wyślij jedno zapytanie próbne i kliknij link aktywacyjny, który przyjdzie na skrzynkę. Telefony, e-mail i obszar są w `index.html`.
+- Formularz wysyła wiadomości przez Web3Forms (`formularzUrl` i `formularzKlucz` w `js/config.js`), a gdy ta usługa zawiedzie, przez FormSubmit (`formularzZapas`). Telefony, e-mail i obszar są w `index.html`.
 - Przed publikacją dodaj informację o przetwarzaniu danych (RODO) z pełnymi danymi firmy.
 
 ## Realizacje
